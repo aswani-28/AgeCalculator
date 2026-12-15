@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        width:100%;
+        height:100vh;
+        background-color:black;
+        overflow-x:hidden;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        color:rgb(177, 174, 174);
+    }
+    .mainn{
+        width:50%;
+        height:50%;
+        border:1px solid gray;
+        box-shadow:0 0 20px rgb(192, 190, 190);
+        display:flex;
+        border-radius:10px;
+        flex-direction:column;
+        align-items:center;
+        justify-content:space-evenly;
+    }
+    input{
+        width:80%;
+        height:30px;
+        background-color:gray;
+        color:black;
+        font-size:20px;
+    }
+    button{
+        width:150px;
+        height:40px;
+        background-color:black;
+        border:1px solid gray;
+        border-radius:10px;
+        font-size:20px;
+        color:gray;
+        box-shadow:0 0 15px rgb(192, 190, 190);
+    }
+    button:hover{
+        background-color:gray;
+        color:black;
+    }
+    .agee{
+        font-size:20px;
+        color:rgb(189, 184, 184);
+    }
+    .butt{
+        width:80%;
+        height:30px;
+        display:flex;
+        flex-direction: row;
+        align-items:center;
+        justify-content: space-around;
+    }
+    @media screen and (max-width:600px){
+        .mainn{
+            width:85%;
+            height:45%;
+        }
+        h1{
+            font-size: 22px;
+        }
+        input{
+            height:25px;
+            border-radius: 5px;
+            border:1px solid rgb(207, 207, 207);
+            font-size:18px;    
+        }
+        .butt button{
+            font-size:13px;
+            width:30%;
+            height:30px;
+        }
+        .agee{
+            font-size:15px;
+        }
+
+    }
+</style>
+<body>
+    <div class="mainn">
+    <h1>Age Calculator</h1>
+    <input type="date" id="dob"  >
+    <div class="butt">
+    <button onclick="calculateage()">Check Age</button>
+    <button onclick="reset()">Reset</button>
+    </div>
+    <p class="agee"> </p>
+    </div>
+    <script>
+        let res=document.querySelector('.agee');
+        function calculateage(){
+            let dobb=document.getElementById("dob").value;
+        
+        if(dobb===""){
+            res.innerHTML="Please Select your birth date";
+            return;
+        }
+        else{
+        let birth=new Date(dobb);
+        let tdy=new Date();
+        if(birth>tdy){
+            res.innerHTML="Please Select correct birth date";
+            return;
+        }
+        let years=tdy.getFullYear()-birth.getFullYear();
+        let months=tdy.getMonth()-birth.getMonth();
+        let days=tdy.getDate()-birth.getDate();
+        if(days<0){
+            months--;
+            let previousmonth=new Date(tdy.getFullYear(),tdy.getMonth(),0);
+            days+=previousmonth.getDate();
+        }
+        if(months<0){
+            years--;
+            months+=12;
+        }
+        res.innerHTML=`${years} Years , ${months} Months and ${days} Days`;
+    }
+    }
+        function reset(){
+            document.getElementById('dob').value="";
+            res.innerHTML="";
+
+        }
+    </script>
+    
+</body>
+</html>
